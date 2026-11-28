@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cc-hello"
+version = "0.1.0"
+description = "Cloud Computing 실습용 예제 패키지"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Your Name" }]
+dependencies = []                 # 예: ["requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]                 # 설치하면 CLI 명령도 생김
+cc-hello = "cc_hello.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/my-org/cc-hello"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cc_hello"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
